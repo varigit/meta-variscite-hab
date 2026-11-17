@@ -52,6 +52,10 @@ do_deploy:append() {
     if [ -e "${S}/${UBOOT_IMAGE}" ]; then
         install -m 0644 "${S}/${UBOOT_IMAGE}" "${DEPLOYDIR}/"
         ln -sf "${UBOOT_IMAGE}" "${DEPLOYDIR}/${UUU_BOOTLOADER}"
+        cp "${DEPLOYDIR}/${UUU_BOOTLOADER}" "${DEPLOYDIR}/${UUU_BOOTLOADER}.tagged"
+        stat -L -cUUUBURNXXOEUZX7+A-XY5601QQWWZ%sEND \
+             "${DEPLOYDIR}/${UUU_BOOTLOADER}.tagged" \
+             >> "${DEPLOYDIR}/${UUU_BOOTLOADER}.tagged"
     else
         bbfatal "ERROR: Could not deploy Signed image"
     fi

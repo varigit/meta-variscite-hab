@@ -54,7 +54,8 @@ do_compile:append() {
 do_deploy:append() {
     # Copy signed image to DEPLOYDIR and link it to boot image
     if [ -e "${S}/${UBOOT_IMAGE}" ]; then
-        install -m 0644 ${S}/${UBOOT_IMAGE} ${DEPLOYDIR}/${UUU_BOOTLOADER}
+        install -m 0644 "${S}/${UBOOT_IMAGE}" "${DEPLOYDIR}/"
+        ln -sf "${UBOOT_IMAGE}" "${DEPLOYDIR}/${UUU_BOOTLOADER}"
     else
         bbfatal "ERROR: Could not deploy U-Boot Signed image"
     fi
